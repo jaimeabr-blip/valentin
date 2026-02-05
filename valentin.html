@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentins-Mission 😏</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255,0,100,0.4);
+      max-width: 420px;
+      position: relative;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background: hotpink;
+      color: black;
+      font-weight: bold;
+    }
+
+    .no {
+      background: #555;
+      color: white;
+      position: absolute;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="https://i.imgflip.com/30b1gx.jpg" alt="Meme">
+    <h1>Willst du mein Valentin sein? 😏💘</h1>
+    <button class="yes" onclick="yesClicked()">Ja 😍</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">Nein 🙄</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function yesClicked() {
+      // JS-Alert
+      alert("Yay! Sie hat Ja gesagt! 💖");
+
+      // Text im Browser anzeigen
+      document.getElementById("result").innerHTML =
+        "Gute Entscheidung 😎💖 Valentins-Level freigeschaltet!";
+
+      // Browser/Mac-Notification
+      if (Notification.permission === "granted") {
+        new Notification("Valentin-Alarm! 💘", { body: "Sie hat Ja gesagt!" });
+      } else if (Notification.permission !== "denied") {
+        Notification.requestPermission().then(permission => {
+          if (permission === "granted") {
+            new Notification("Valentin-Alarm! 💘", { body: "Sie hat Ja gesagt!" });
+          }
+        });
+      }
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+
+</body>
+</html>
